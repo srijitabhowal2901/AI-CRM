@@ -1,0 +1,185 @@
+/* Custom styles for AI-Powered CRM */
+/* Navigation active state */
+.nav-link.active {
+    background-color: #eef2ff;
+    color: #4f46e5;
+}
+.nav-link.active i {
+    color: #4f46e5;
+}
+/* Smooth transitions */
+.transition {
+    transition: all 0.3s ease;
+}
+/* Chart container styling */
+canvas {
+    max-height: 200px;
+}
+/* Chat window animations */
+#chatWindow {
+    animation: slideUp 0.3s ease-out;
+}
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+/* Custom scrollbar for chat */
+#chatMessages::-webkit-scrollbar {
+    width: 6px;
+}
+#chatMessages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+#chatMessages::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+#chatMessages::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+/* Hover effects for cards */
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+/* Status badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.status-badge.active {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+.status-badge.prospect {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+.status-badge.inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+/* Pipeline card hover effect */
+.pipeline-card {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.pipeline-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #4f46e5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #chatWindow {
+        width: calc(100vw - 48px);
+        right: 24px;
+    }
+    .grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+}
+/* Custom input focus styles */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #4f46e5;
+}
+/* Button hover effects */
+.btn-hover {
+    position: relative;
+    overflow: hidden;
+}
+.btn-hover::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+.btn-hover:hover::before {
+    width: 300px;
+    height: 300px;
+}
+/* Table row hover */
+.table-row-hover {
+    transition: background-color 0.2s ease;
+}
+.table-row-hover:hover {
+    background-color: #f9fafb;
+}
+/* Task checkbox custom style */
+input[type="checkbox"] {
+    cursor: pointer;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.25rem;
+    border: 2px solid #d1d5db;
+    transition: all 0.2s ease;
+}
+input[type="checkbox"]:checked {
+    background-color: #4f46e5;
+    border-color: #4f46e5;
+}
+input[type="checkbox"]:hover {
+    border-color: #4f46e5;
+}
+/* Pulse animation for notifications */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+.notification-pulse {
+    animation: pulse 2s infinite;
+}
+/* Skeleton loading animation */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+/* Success animation */
+@keyframes success {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+}
+.success-animation {
+    animation: success 0.5s ease-out;
+}
